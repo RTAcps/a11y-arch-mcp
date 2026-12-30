@@ -1,0 +1,27 @@
+<h1>Benefit application</h1>
+
+<img src="/assets/agency-seal.svg" alt="Agency seal">
+
+<h2>Applicant</h2>
+<form>
+  <label for="full-name">Full name</label>
+  <input id="full-name" type="text" name="fullName" autocomplete="name">
+
+  @if (documents().length > 0) {
+    <ul>
+      @for (doc of documents(); track doc.id) {
+        <li><button type="button" (click)="open(doc)">{{ doc.displayName }}</button></li>
+      }
+    </ul>
+  }
+
+  <button type="button" class="w-6 h-6" aria-label="Refresh documents" (click)="refresh()">
+    <mat-icon>refresh</mat-icon>
+  </button>
+
+  @if (errorMessage()) {
+    <p role="alert">{{ errorMessage() }}</p>
+  }
+</form>
+
+<p>Unsure whether you qualify? <a href="/eligibility">Check the eligibility requirements</a></p>
