@@ -1,0 +1,51 @@
+{
+  "name": "a11y-arch-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for deterministic WCAG 2.2 AA and frontend architecture reliability audits of Angular/TypeScript code.",
+  "license": "MIT",
+  "author": "Rodrigo Teixeira de Andrade",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "a11y-arch-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "angular",
+    "static-analysis"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "benchmark": "tsx benchmarks/run-benchmark.ts",
+    "start": "node dist/server.js",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "domhandler": "^6.0.1",
+    "htmlparser2": "^12.0.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.18",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
