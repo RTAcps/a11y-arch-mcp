@@ -1,3 +1,5 @@
+![CI](https://github.com/RTAcps/a11y-arch-mcp/actions/workflows/ci.yml/badge.svg)
+
 # a11y-arch-mcp
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that audits Angular/TypeScript code for WCAG 2.2 AA accessibility issues and frontend reliability problems.
